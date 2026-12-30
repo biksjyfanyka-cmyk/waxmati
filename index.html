@@ -3,139 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Potato Chess — Игра</title>
+  <title>Potato Chess</title>
   <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-    }
-
+    * { box-sizing: border-box; user-select: none; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: #181818;
-      color: #ffffff;
+      margin: 0; min-height: 100vh; background: #181818; color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
     }
-
-    h1 {
-      font-size: 42px;
-      margin: 0 0 4px;
-      font-weight: 700;
-      letter-spacing: -1px;
-    }
-
-    .status-bar {
-      color: #4ade80;
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      min-height: 22px;
-      text-align: center;
-    }
-
+    h1 { font-size: 42px; margin: 0 0 4px; font-weight: 700; letter-spacing: -1px; }
+    .status-bar { color: #4ade80; font-size: 15px; font-weight: 600; margin-bottom: 14px; min-height: 22px; text-align: center; }
     .controls {
-      background: #222222;
-      border: 1px solid #333;
-      border-radius: 10px;
-      padding: 12px 16px;
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      background: #222; border: 1px solid #333; border-radius: 10px;
+      padding: 12px 16px; width: 100%; max-width: 480px;
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
     }
-
-    .control-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-    }
-
-    .control-row label {
-      min-width: 145px;
-      color: #ddd;
-    }
-
-    .control-row input[type="range"] {
-      flex: 1;
-      accent-color: #2ea44f;
-      cursor: pointer;
-    }
-
-    .control-row span {
-      min-width: 40px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      color: #aaa;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
+    .control-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+    .control-row label { min-width: 145px; color: #ddd; }
+    .control-row input[type="range"] { flex: 1; accent-color: #2ea44f; cursor: pointer; }
+    .control-row span { min-width: 40px; text-align: right; color: #aaa; }
+    .buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
     button {
-      background: #2b2b2b;
-      color: #fff;
-      border: 1px solid #444;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.15s;
+      background: #2b2b2b; color: #fff; border: 1px solid #444;
+      padding: 7px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
     }
-
-    button:hover {
-      background: #3a3a3a;
-    }
-
-    button.active {
-      background: #2693e6;
-      border-color: #2693e6;
-      font-weight: 600;
-    }
-
+    button:hover { background: #3a3a3a; }
+    button.active { background: #2693e6; border-color: #2693e6; font-weight: 600; }
     .board-wrapper {
-      position: relative;
-      border: 2px solid #333;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      border: 2px solid #333; border-radius: 6px; overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
     }
-
-    canvas {
-      display: block;
-      width: 440px;
-      height: 440px;
-      max-width: 92vw;
-      max-height: 92vw;
-      cursor: pointer;
-      image-rendering: pixelated;
-    }
-
-    .hint {
-      margin-top: 10px;
-      color: #777;
-      font-size: 12px;
-      text-align: center;
-      max-width: 460px;
-    }
+    canvas { display: block; width: 440px; height: 440px; max-width: 92vw; max-height: 92vw; cursor: pointer; image-rendering: pixelated; }
+    .hint { margin-top: 10px; color: #777; font-size: 12px; text-align: center; max-width: 460px; }
   </style>
 </head>
 <body>
-
   <h1>Potato Chess</h1>
   <div class="status-bar" id="statusBar">Ваш ход (Белые)</div>
 
@@ -145,19 +47,16 @@
       <input id="potatoRange" type="range" min="1" max="100" value="55" />
       <span id="potatoVal">55%</span>
     </div>
-
     <div class="control-row">
       <label for="meltRange">Плавающий эффект:</label>
       <input id="meltRange" type="range" min="0" max="100" value="40" />
       <span id="meltVal">40%</span>
     </div>
-
     <div class="control-row">
       <label for="jpegRange">Артефакты JPEG:</label>
       <input id="jpegRange" type="range" min="1" max="100" value="65" />
       <span id="jpegVal">65%</span>
     </div>
-
     <div class="buttons">
       <button id="modeBtn" class="active">Режим: Игра с ботом</button>
       <button id="newGameBtn">Новая партия</button>
@@ -172,77 +71,39 @@
   <div class="hint" id="hintText">Нажмите на белую фигуру, затем на подсвеченную клетку для хода</div>
 
   <script>
-    const screen = document.getElementById("screen");
-    const sCtx = screen.getContext("2d");
-    const statusBar = document.getElementById("statusBar");
-    const hintText = document.getElementById("hintText");
-    const modeBtn = document.getElementById("modeBtn");
-    const chaosBtn = document.getElementById("chaosBtn");
-    const spawnBtn = document.getElementById("spawnBtn");
+    const screen = document.getElementById("screen"), sCtx = screen.getContext("2d");
+    const statusBar = document.getElementById("statusBar"), hintText = document.getElementById("hintText");
+    const modeBtn = document.getElementById("modeBtn"), chaosBtn = document.getElementById("chaosBtn"), spawnBtn = document.getElementById("spawnBtn");
 
-    const baseCanvas = document.createElement("canvas");
-    baseCanvas.width = 480;
-    baseCanvas.height = 480;
-    const bCtx = baseCanvas.getContext("2d");
-
-    const warpCanvas = document.createElement("canvas");
-    warpCanvas.width = 480;
-    warpCanvas.height = 480;
-    const wCtx = warpCanvas.getContext("2d");
-
-    const lowCanvas = document.createElement("canvas");
-    const lCtx = lowCanvas.getContext("2d");
+    const baseCanvas = document.createElement("canvas"), bCtx = baseCanvas.getContext("2d");
+    const warpCanvas = document.createElement("canvas"), wCtx = warpCanvas.getContext("2d");
+    const lowCanvas = document.createElement("canvas"), lCtx = lowCanvas.getContext("2d");
+    baseCanvas.width = baseCanvas.height = warpCanvas.width = warpCanvas.height = 480;
 
     const potatoRange = document.getElementById("potatoRange");
     const meltRange = document.getElementById("meltRange");
     const jpegRange = document.getElementById("jpegRange");
+    potatoRange.oninput = () => document.getElementById("potatoVal").textContent = potatoRange.value + "%";
+    meltRange.oninput = () => document.getElementById("meltVal").textContent = meltRange.value + "%";
+    jpegRange.oninput = () => document.getElementById("jpegVal").textContent = jpegRange.value + "%";
 
-    potatoRange.oninput = () => (document.getElementById("potatoVal").textContent = potatoRange.value + "%");
-    meltRange.oninput = () => (document.getElementById("meltVal").textContent = meltRange.value + "%");
-    jpegRange.oninput = () => (document.getElementById("jpegVal").textContent = jpegRange.value + "%");
-
-    const PIECES = {
-      wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
-      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
-    };
+    const PIECES = { wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙", bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟" };
     const PIECE_VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 100 };
     const ALL_KEYS = Object.keys(PIECES);
 
-    // Режимы: "bot" (против бота), "pvp" (вдвоём), "sandbox" (свободная песочница)
-    let gameMode = "bot";
-    let board = []; // 8x8 для игры по правилам
-    let sandboxPieces = []; // свободные координаты для песочницы
-    let turn = "w";
-    let selected = null;
-    let legalMoves = [];
-    let lastMove = null;
-    let gameOver = false;
-
-    // Перетаскивание в песочнице
-    let dragging = null;
-    let dragOffsetX = 0;
-    let dragOffsetY = 0;
-
-    let time = 0;
-    let jpegFrame = null;
-    let frameCount = 0;
+    let gameMode = "bot", board = [], sandboxPieces = [], turn = "w", selected = null, legalMoves = [], lastMove = null, gameOver = false;
+    let dragging = null, dragOffsetX = 0, dragOffsetY = 0, time = 0, jpegFrame = null, frameCount = 0;
 
     function initGame() {
       board = [
-        ["bR", "bN", "bB", "bQ", "bK", "bB", "bN", "bR"],
-        ["bP", "bP", "bP", "bP", "bP", "bP", "bP", "bP"],
-        [null, null, null, null, null, null, null, null],
-        [null, null, null, null, null, null, null, null],
-        [null, null, null, null, null, null, null, null],
-        [null, null, null, null, null, null, null, null],
-        ["wP", "wP", "wP", "wP", "wP", "wP", "wP", "wP"],
-        ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"]
+        ["bR","bN","bB","bQ","bK","bB","bN","bR"],
+        ["bP","bP","bP","bP","bP","bP","bP","bP"],
+        [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+        ["wP","wP","wP","wP","wP","wP","wP","wP"],
+        ["wR","wN","wB","wQ","wK","wB","wN","wR"]
       ];
-      turn = "w";
-      selected = null;
-      legalMoves = [];
-      lastMove = null;
-      gameOver = false;
+      turn = "w"; selected = null; legalMoves = []; lastMove = null; gameOver = false;
       syncBoardToSandbox();
       updateStatus();
     }
@@ -251,22 +112,13 @@
       sandboxPieces = [];
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-          if (board[r][c]) {
-            sandboxPieces.push({
-              type: board[r][c],
-              x: c * 60 + 30,
-              y: r * 60 + 30
-            });
-          }
+          if (board[r][c]) sandboxPieces.push({ type: board[r][c], x: c * 60 + 30, y: r * 60 + 30 });
         }
       }
     }
 
-    function updateStatus(customText) {
-      if (customText) {
-        statusBar.textContent = customText;
-        return;
-      }
+    function updateStatus(text) {
+      if (text) { statusBar.textContent = text; return; }
       if (gameMode === "sandbox") {
         statusBar.textContent = "Режим песочницы — таскай фигуры куда угодно";
         statusBar.style.color = "#60a5fa";
@@ -277,69 +129,46 @@
         statusBar.textContent = turn === "w" ? "Ход белых" : (gameMode === "bot" ? "Думает бот (Чёрные)..." : "Ход чёрных");
       }
     }
-
-    // Генерация ходов по правилам
-    function getMovesForPiece(r, c, currentBoard) {
-      const piece = currentBoard[r][c];
-      if (!piece) return [];
-      const color = piece[0];
-      const type = piece[1];
-      const moves = [];
-
-      const inBounds = (nr, nc) => nr >= 0 && nr < 8 && nc >= 0 && nc < 8;
-      const isEnemy = (nr, nc) => currentBoard[nr][nc] && currentBoard[nr][nc][0] !== color;
-      const isEmpty = (nr, nc) => !currentBoard[nr][nc];
-
-      const addSlide = (dr, dc) => {
-        let nr = r + dr;
-        let nc = c + dc;
-        while (inBounds(nr, nc)) {
-          if (isEmpty(nr, nc)) {
-            moves.push({ r: nr, c: nc });
-          } else {
-            if (isEnemy(nr, nc)) moves.push({ r: nr, c: nc });
-            break;
-          }
-          nr += dr;
-          nc += dc;
+    function getMovesForPiece(r, c, b) {
+      const p = b[r][c];
+      if (!p) return [];
+      const col = p[0], type = p[1], moves = [];
+      const ok = (nr, nc) => nr >= 0 && nr < 8 && nc >= 0 && nc < 8;
+      const enemy = (nr, nc) => b[nr][nc] && b[nr][nc][0] !== col;
+      const empty = (nr, nc) => !b[nr][nc];
+      const slide = (dr, dc) => {
+        let nr = r + dr, nc = c + dc;
+        while (ok(nr, nc)) {
+          if (empty(nr, nc)) moves.push({ r: nr, c: nc });
+          else { if (enemy(nr, nc)) moves.push({ r: nr, c: nc }); break; }
+          nr += dr; nc += dc;
         }
       };
 
       if (type === "P") {
-        const dir = color === "w" ? -1 : 1;
-        const startRow = color === "w" ? 6 : 1;
-        if (inBounds(r + dir, c) && isEmpty(r + dir, c)) {
-          moves.push({ r: r + dir, c });
-          if (r === startRow && isEmpty(r + dir * 2, c)) {
-            moves.push({ r: r + dir * 2, c });
-          }
+        const d = col === "w" ? -1 : 1, start = col === "w" ? 6 : 1;
+        if (ok(r + d, c) && empty(r + d, c)) {
+          moves.push({ r: r + d, c });
+          if (r === start && empty(r + d * 2, c)) moves.push({ r: r + d * 2, c });
         }
-        for (const dc of [-1, 1]) {
-          if (inBounds(r + dir, c + dc) && isEnemy(r + dir, c + dc)) {
-            moves.push({ r: r + dir, c: c + dc });
-          }
-        }
+        [-1, 1].forEach(dc => { if (ok(r + d, c + dc) && enemy(r + d, c + dc)) moves.push({ r: r + d, c: c + dc }); });
       } else if (type === "N") {
-        const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-        for (const [dr, dc] of jumps) {
+        [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => {
           const nr = r + dr, nc = c + dc;
-          if (inBounds(nr, nc) && (isEmpty(nr, nc) || isEnemy(nr, nc))) {
-            moves.push({ r: nr, c: nc });
-          }
-        }
+          if (ok(nr, nc) && (empty(nr, nc) || enemy(nr, nc))) moves.push({ r: nr, c: nc });
+        });
       } else if (type === "B") {
-        [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([dr, dc]) => addSlide(dr, dc));
+        [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([dr, dc]) => slide(dr, dc));
       } else if (type === "R") {
-        [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => addSlide(dr, dc));
+        [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => slide(dr, dc));
       } else if (type === "Q") {
-        [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => addSlide(dr, dc));
+        [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => slide(dr, dc));
       } else if (type === "K") {
         for (let dr = -1; dr <= 1; dr++) {
           for (let dc = -1; dc <= 1; dc++) {
-            if (dr === 0 && dc === 0) continue;
+            if (!dr && !dc) continue;
             const nr = r + dr, nc = c + dc;
-            if (inBounds(nr, nc) && (isEmpty(nr, nc) || isEnemy(nr, nc))) {
-            moves.push({ r: nr, c: nc });
+            if (ok(nr, nc) && (empty(nr, nc) || enemy(nr, nc))) moves.push({ r: nr, c: nc });
           }
         }
       }
@@ -347,145 +176,93 @@
     }
 
     function executeMove(fromR, fromC, toR, toC) {
-      const movingPiece = board[fromR][fromC];
-      const captured = board[toR][toC];
-
-      board[toR][toC] = movingPiece;
-      board[fromR][fromC] = null;
-
-      // Превращение пешки в ферзя
-      if (movingPiece === "wP" && toR === 0) board[toR][toC] = "wQ";
-      if (movingPiece === "bP" && toR === 7) board[toR][toC] = "bQ";
-
-      lastMove = { fromR, fromC, toR, toC };
-      selected = null;
-      legalMoves = [];
-
-      if (captured && captured[1] === "K") {
+      const mp = board[fromR][fromC], cap = board[toR][toC];
+      board[toR][toC] = mp; board[fromR][fromC] = null;
+      if (mp === "wP" && toR === 0) board[toR][toC] = "wQ";
+      if (mp === "bP" && toR === 7) board[toR][toC] = "bQ";
+      lastMove = { fromR, fromC, toR, toC }; selected = null; legalMoves = [];
+      if (cap && cap[1] === "K") {
         gameOver = true;
         updateStatus(turn === "w" ? "Победа белых! Король повержен." : "Победа чёрных! Король повержен.");
         return;
       }
-
       turn = turn === "w" ? "b" : "w";
       updateStatus();
-
-      if (gameMode === "bot" && turn === "b" && !gameOver) {
-        setTimeout(makeBotMove, 400);
-      }
+      if (gameMode === "bot" && turn === "b" && !gameOver) setTimeout(makeBotMove, 400);
     }
 
     function makeBotMove() {
       if (gameOver || turn !== "b" || gameMode !== "bot") return;
-      const allBotMoves = [];
+      const list = [];
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           if (board[r][c] && board[r][c][0] === "b") {
-            const moves = getMovesForPiece(r, c, board);
-            for (const m of moves) {
-              const target = board[m.r][m.c];
-              let score = Math.random() * 0.5;
-              if (target) score += PIECE_VALUES[target[1]] * 10;
+            getMovesForPiece(r, c, board).forEach(m => {
+              const t = board[m.r][m.c];
+              let score = Math.random() * 0.5 + (t ? PIECE_VALUES[t[1]] * 10 : 0);
               if (m.r >= 3 && m.r <= 4 && m.c >= 3 && m.c <= 4) score += 1.5;
-              allBotMoves.push({ fromR: r, fromC: c, toR: m.r, toC: m.c, score });
-            }
+              list.push({ fromR: r, fromC: c, toR: m.r, toC: m.c, score });
+            });
           }
         }
       }
-      if (allBotMoves.length === 0) {
-        gameOver = true;
-        updateStatus("У чёрных нет ходов. Ничья!");
-        return;
-      }
-      allBotMoves.sort((a, b) => b.score - a.score);
-      const best = allBotMoves[0];
-      executeMove(best.fromR, best.fromC, best.toR, best.toC);
+      if (!list.length) { gameOver = true; updateStatus("У чёрных нет ходов. Ничья!"); return; }
+      list.sort((a, b) => b.score - a.score);
+      executeMove(list[0].fromR, list[0].fromC, list[0].toR, list[0].toC);
     }
 
     function getPos(e) {
       const rect = screen.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: ((clientX - rect.left) / rect.width) * 480,
-        y: ((clientY - rect.top) / rect.height) * 480
-      };
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: ((cx - rect.left) / rect.width) * 480, y: ((cy - rect.top) / rect.height) * 480 };
     }
 
-    // Клики и перетаскивание
-    screen.addEventListener("mousedown", (e) => {
+    screen.addEventListener("mousedown", e => {
       const pos = getPos(e);
-
       if (gameMode === "sandbox") {
         for (let i = sandboxPieces.length - 1; i >= 0; i--) {
           const p = sandboxPieces[i];
           if (Math.hypot(pos.x - p.x, pos.y - p.y) < 32) {
-            dragging = p;
-            dragOffsetX = pos.x - p.x;
-            dragOffsetY = pos.y - p.y;
-            sandboxPieces.splice(i, 1);
-            sandboxPieces.push(p);
-            break;
+            dragging = p; dragOffsetX = pos.x - p.x; dragOffsetY = pos.y - p.y;
+            sandboxPieces.splice(i, 1); sandboxPieces.push(p); break;
           }
         }
         return;
       }
-
       if (gameOver || (gameMode === "bot" && turn === "b")) return;
-
-      const c = Math.floor(pos.x / 60);
-      const r = Math.floor(pos.y / 60);
+      const c = Math.floor(pos.x / 60), r = Math.floor(pos.y / 60);
       if (r < 0 || r > 7 || c < 0 || c > 7) return;
-
       if (selected) {
         const valid = legalMoves.find(m => m.r === r && m.c === c);
-        if (valid) {
-          executeMove(selected.r, selected.c, r, c);
-          return;
-        }
+        if (valid) { executeMove(selected.r, selected.c, r, c); return; }
       }
-
-      const clickedPiece = board[r][c];
-      if (clickedPiece && clickedPiece[0] === turn) {
-        selected = { r, c };
-        legalMoves = getMovesForPiece(r, c, board);
-      } else {
-        selected = null;
-        legalMoves = [];
-      }
+      if (board[r][c] && board[r][c][0] === turn) {
+        selected = { r, c }; legalMoves = getMovesForPiece(r, c, board);
+      } else { selected = null; legalMoves = []; }
     });
 
-    window.addEventListener("mousemove", (e) => {
+    window.addEventListener("mousemove", e => {
       if (!dragging || gameMode !== "sandbox") return;
       const pos = getPos(e);
       dragging.x = Math.max(15, Math.min(465, pos.x - dragOffsetX));
       dragging.y = Math.max(15, Math.min(465, pos.y - dragOffsetY));
     });
+    window.addEventListener("mouseup", () => dragging = null);
 
-    window.addEventListener("mouseup", () => {
-      dragging = null;
-    });
-
-    // Переключение режимов
     modeBtn.onclick = () => {
       if (gameMode === "bot") {
-        gameMode = "pvp";
-        modeBtn.textContent = "Режим: Вдвоём";
-        chaosBtn.style.display = "none";
-        spawnBtn.style.display = "none";
+        gameMode = "pvp"; modeBtn.textContent = "Режим: Вдвоём";
+        chaosBtn.style.display = spawnBtn.style.display = "none";
         hintText.textContent = "Игроки ходят по очереди на одном экране";
       } else if (gameMode === "pvp") {
-        gameMode = "sandbox";
-        modeBtn.textContent = "Режим: Песочница";
-        chaosBtn.style.display = "inline-block";
-        spawnBtn.style.display = "inline-block";
+        gameMode = "sandbox"; modeBtn.textContent = "Режим: Песочница";
+        chaosBtn.style.display = spawnBtn.style.display = "inline-block";
         hintText.textContent = "Перетаскивайте фигуры мышкой в любое место без правил";
         syncBoardToSandbox();
       } else {
-        gameMode = "bot";
-        modeBtn.textContent = "Режим: Игра с ботом";
-        chaosBtn.style.display = "none";
-        spawnBtn.style.display = "none";
+        gameMode = "bot"; modeBtn.textContent = "Режим: Игра с ботом";
+        chaosBtn.style.display = spawnBtn.style.display = "none";
         hintText.textContent = "Нажмите на белую фигуру, затем на подсвеченную клетку для хода";
         initGame();
       }
@@ -494,141 +271,76 @@
 
     document.getElementById("newGameBtn").onclick = () => {
       if (gameMode === "sandbox") {
-        gameMode = "bot";
-        modeBtn.textContent = "Режим: Игра с ботом";
-        chaosBtn.style.display = "none";
-        spawnBtn.style.display = "none";
+        gameMode = "bot"; modeBtn.textContent = "Режим: Игра с ботом";
+        chaosBtn.style.display = spawnBtn.style.display = "none";
       }
       initGame();
     };
 
-    chaosBtn.onclick = () => {
-      sandboxPieces.forEach(p => {
-        p.x = 30 + Math.random() * 420;
-        p.y = 30 + Math.random() * 420;
-      });
-    };
+    chaosBtn.onclick = () => sandboxPieces.forEach(p => { p.x = 30 + Math.random() * 420; p.y = 30 + Math.random() * 420; });
+    spawnBtn.onclick = () => sandboxPieces.push({ type: ALL_KEYS[Math.floor(Math.random() * ALL_KEYS.length)], x: 60 + Math.random() * 360, y: 60 + Math.random() * 360 });
 
-    spawnBtn.onclick = () => {
-      const randomType = ALL_KEYS[Math.floor(Math.random() * ALL_KEYS.length)];
-      sandboxPieces.push({
-        type: randomType,
-        x: 60 + Math.random() * 360,
-        y: 60 + Math.random() * 360
-      });
-    };
-
-    // Отрисовка доски
     function drawBoard() {
       const cell = 60;
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           bCtx.fillStyle = (r + c) % 2 === 0 ? "#d9c3a3" : "#7a5233";
           bCtx.fillRect(c * cell, r * cell, cell, cell);
-
           if (gameMode !== "sandbox") {
             if (lastMove && ((lastMove.fromR === r && lastMove.fromC === c) || (lastMove.toR === r && lastMove.toC === c))) {
-              bCtx.fillStyle = "rgba(255, 235, 59, 0.35)";
-              bCtx.fillRect(c * cell, r * cell, cell, cell);
+              bCtx.fillStyle = "rgba(255, 235, 59, 0.35)"; bCtx.fillRect(c * cell, r * cell, cell, cell);
             }
             if (selected && selected.r === r && selected.c === c) {
-              bCtx.fillStyle = "rgba(46, 164, 79, 0.55)";
-              bCtx.fillRect(c * cell, r * cell, cell, cell);
+              bCtx.fillStyle = "rgba(46, 164, 79, 0.55)"; bCtx.fillRect(c * cell, r * cell, cell, cell);
             }
           }
         }
       }
-
-      if (gameMode !== "sandbox" && legalMoves.length > 0) {
-        for (const m of legalMoves) {
+      if (gameMode !== "sandbox") {
+        legalMoves.forEach(m => {
           bCtx.beginPath();
           bCtx.arc(m.c * cell + 30, m.r * cell + 30, board[m.r][m.c] ? 24 : 10, 0, Math.PI * 2);
           bCtx.fillStyle = board[m.r][m.c] ? "rgba(239, 68, 68, 0.55)" : "rgba(46, 164, 79, 0.75)";
           bCtx.fill();
-        }
+        });
       }
-
-      bCtx.font = "46px serif";
-      bCtx.textAlign = "center";
-      bCtx.textBaseline = "middle";
-
-      const drawPieceAt = (type, x, y) => {
-        const isWhite = type.startsWith("w");
-        bCtx.fillStyle = "rgba(0,0,0,0.4)";
-        bCtx.fillText(PIECES[type], x + 2, y + 3);
-        bCtx.fillStyle = isWhite ? "#ffffff" : "#111111";
-        bCtx.fillText(PIECES[type], x, y);
+      bCtx.font = "46px serif"; bCtx.textAlign = "center"; bCtx.textBaseline = "middle";
+      const drawP = (t, x, y) => {
+        bCtx.fillStyle = "rgba(0,0,0,0.4)"; bCtx.fillText(PIECES[t], x + 2, y + 3);
+        bCtx.fillStyle = t.startsWith("w") ? "#ffffff" : "#111111"; bCtx.fillText(PIECES[t], x, y);
       };
-
-      if (gameMode === "sandbox") {
-        for (const p of sandboxPieces) {
-          drawPieceAt(p.type, p.x, p.y);
-        }
-      } else {
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            if (board[r][c]) {
-              drawPieceAt(board[r][c], c * cell + 30, r * cell + 30);
-            }
-          }
-        }
-      }
+      if (gameMode === "sandbox") sandboxPieces.forEach(p => drawP(p.type, p.x, p.y));
+      else for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (board[r][c]) drawP(board[r][c], c * cell + 30, r * cell + 30);
     }
 
-    // Цикл эффектов Potato и волн
     function render() {
-      time += 0.05;
-      frameCount++;
-
+      time += 0.05; frameCount++;
       drawBoard();
-
-      const meltPower = Number(meltRange.value) / 100;
-      const potatoPower = Number(potatoRange.value) / 100;
-      const jpegPower = Number(jpegRange.value) / 100;
-
+      const melt = Number(meltRange.value) / 100, potato = Number(potatoRange.value) / 100, jpeg = Number(jpegRange.value) / 100;
       wCtx.clearRect(0, 0, 480, 480);
-      const ampX = meltPower * 22;
-      const ampY = meltPower * 14;
-
+      const ampX = melt * 22, ampY = melt * 14;
       for (let y = 0; y < 480; y += 2) {
-        const offsetX =
-          Math.sin(y * 0.03 + time) * ampX +
-          Math.cos(y * 0.08 - time * 1.7) * (ampX * 0.4);
-        const offsetY = Math.sin(y * 0.025 + time * 1.3) * ampY;
-
-        wCtx.drawImage(baseCanvas, 0, y, 480, 2, offsetX, y + offsetY, 480, 2);
+        const ox = Math.sin(y * 0.03 + time) * ampX + Math.cos(y * 0.08 - time * 1.7) * (ampX * 0.4);
+        const oy = Math.sin(y * 0.025 + time * 1.3) * ampY;
+        wCtx.drawImage(baseCanvas, 0, y, 480, 2, ox, y + oy, 480, 2);
       }
-
-      const targetSize = Math.max(28, Math.round(480 * (1 - potatoPower * 0.91)));
-      lowCanvas.width = targetSize;
-      lowCanvas.height = targetSize;
-
+      const size = Math.max(28, Math.round(480 * (1 - potato * 0.91)));
+      lowCanvas.width = lowCanvas.height = size;
       lCtx.imageSmoothingEnabled = false;
-      lCtx.drawImage(warpCanvas, 0, 0, targetSize, targetSize);
+      lCtx.drawImage(warpCanvas, 0, 0, size, size);
 
-      const quality = Math.max(0.01, 1 - jpegPower * 0.98);
-      if (jpegPower > 0.05) {
+      const q = Math.max(0.01, 1 - jpeg * 0.98);
+      if (jpeg > 0.05) {
         if (frameCount % 2 === 0 || !jpegFrame) {
-          const dataUrl = lowCanvas.toDataURL("image/jpeg", quality);
           const img = new Image();
-          img.onload = () => {
-            jpegFrame = img;
-          };
-          img.src = dataUrl;
+          img.onload = () => jpegFrame = img;
+          img.src = lowCanvas.toDataURL("image/jpeg", q);
         }
-      } else {
-        jpegFrame = null;
-      }
+      } else jpegFrame = null;
 
       sCtx.imageSmoothingEnabled = false;
       sCtx.clearRect(0, 0, 480, 480);
-
-      if (jpegFrame && jpegPower > 0.05) {
-        sCtx.drawImage(jpegFrame, 0, 0, 480, 480);
-      } else {
-        sCtx.drawImage(lowCanvas, 0, 0, 480, 480);
-      }
-
+      sCtx.drawImage((jpegFrame && jpeg > 0.05) ? jpegFrame : lowCanvas, 0, 0, 480, 480);
       requestAnimationFrame(render);
     }
 
