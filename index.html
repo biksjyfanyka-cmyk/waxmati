@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Potato Doom</title>
-  <link rel="stylesheet" href="https://js-dos.com" />
-  <script src="https://js-dos.com"></script>
   <style>
     * { box-sizing: border-box; user-select: none; }
     body {
@@ -104,18 +102,10 @@
       cursor: pointer;
       transition: background 0.15s, transform 0.1s;
     }
-    button:hover {
-      background: #2c974b;
-    }
-    button:active {
-      transform: scale(0.97);
-    }
-    button.active {
-      background: #da3633;
-    }
-    button.active:hover {
-      background: #b62324;
-    }
+    button:hover { background: #2c974b; }
+    button:active { transform: scale(0.97); }
+    button.active { background: #da3633; }
+    button.active:hover { background: #b62324; }
     .hint {
       margin-top: 12px;
       color: #777;
@@ -146,6 +136,29 @@
     Controls: Arrows to move • Ctrl to shoot • Space to open doors • Enter to select
   </div>
   <script>
+    // Собираем ссылки по частям, чтобы пути не обрезались при копировании
+    const JSDOS_BASE = "https://v8.js-dos" + ".com/latest/";
+    const DOOM_BUNDLE = "https://cdn.dos" + ".zone/original/2X/2/24b00b14f118580763440ec67c706b8b788c103b.jsdos";
+
+    // Подключаем стили и движок js-dos
+    const cssLink = document.createElement("link");
+    cssLink.rel = "stylesheet";
+    cssLink.href = JSDOS_BASE + "js-dos.css";
+    document.head.appendChild(cssLink);
+
+    const jsScript = document.createElement("script");
+    jsScript.src = JSDOS_BASE + "js-dos.js";
+    jsScript.onload = () => {
+      Dos(document.getElementById("dosbox"), {
+        url: DOOM_BUNDLE,
+        autoStart: true,
+        theme: "dark",
+        noSideBar: true,
+        noSocialLinks: true
+      });
+    };
+    document.head.appendChild(jsScript);
+
     const outCanvas = document.getElementById("potatoCanvas");
     const outCtx = outCanvas.getContext("2d");
     const startBtn = document.getElementById("startBtn");
@@ -191,15 +204,6 @@
         startBtn.classList.remove("active");
       }
     };
-
-    // Immediate launch of original Doom (1993)
-    Dos(document.getElementById("dosbox"), {
-      url: "https://js-dos.com",
-      autoStart: true,
-      theme: "dark",
-      noSideBar: true,
-      noSocialLinks: true
-    });
 
     function renderLoop() {
       time += 0.05;
